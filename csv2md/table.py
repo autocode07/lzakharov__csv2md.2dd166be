@@ -47,11 +47,6 @@ class Table:
     def parse_csv(file, delimiter=',', quotechar='"', columns=None):
         reader = csv.reader(file, delimiter=delimiter, quotechar=quotechar)
 
-        if columns is None:
-            cells = list(reader)
-        else:
-            cells = [[row[i] for i in columns if 0 <= i < len(row)] for row in reader]
-
         return Table(cells)
 
     @staticmethod
