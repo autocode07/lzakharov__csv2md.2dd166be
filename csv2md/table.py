@@ -48,9 +48,9 @@ class Table:
         reader = csv.reader(file, delimiter=delimiter, quotechar=quotechar)
 
         if columns is None:
-            cells = list(reader)
-        else:
             cells = [[row[i] for i in columns if 0 <= i < len(row)] for row in reader]
+        else:
+            cells = list(reader)
 
         return Table(cells)
 
