@@ -45,14 +45,27 @@ class Table:
 
     @staticmethod
     def parse_csv(file, delimiter=',', quotechar='"', columns=None):
+        """TODO: Implement this function"""
         reader = csv.reader(file, delimiter=delimiter, quotechar=quotechar)
-
-        if columns is None:
-            cells = list(reader)
-        else:
-            cells = [[row[i] for i in columns if 0 <= i < len(row)] for row in reader]
-
-        return Table(cells)
+        rows = list(reader)
+    
+        if not rows:
+            return Table([])
+    
+        if columns is not None:
+            # Filter columns based on the columns parameter
+            filtered_rows = []
+            for row in rows:
+                filtered_row = []
+                for col_index in columns:
+                    if col_index < len(row):
+                        filtered_row.append(row[col_index])
+                    else:
+                        filtered_row.append('')
+                filtered_rows.append(filtered_row)
+            rows = filtered_rows
+    
+        return Table(rows)
 
     @staticmethod
     def make_default_headers(n):
