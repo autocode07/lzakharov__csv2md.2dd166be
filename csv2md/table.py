@@ -56,4 +56,5 @@ class Table:
 
     @staticmethod
     def make_default_headers(n):
-        return tuple(map(column_letter, range(n)))
+        """TODO: Implement this function"""
+        return [column_letter(i) for i in range(n)]
